@@ -1,11 +1,15 @@
 """Module __main__. Entry point."""
 __author__ = 'Joan A. Pinol  (japinol)'
-__version__ = '1.0.2'
 
 from argparse import ArgumentParser
 import traceback
 
-from alphabetsoup.alphabet_soup import AlphabetSoup, logger
+from alphabetsoup.alphabet_soup import AlphabetSoup, log
+from alphabetsoup.version import version
+
+APP_TECH_NAME = 'alphabetsoup'
+LOG_START_APP_MSG = f"Start app {APP_TECH_NAME} version: {version.get_version()}"
+LOG_END_APP_MSG = f"End app {APP_TECH_NAME}"
 
 
 def main():
@@ -30,7 +34,9 @@ def main():
                              "Example: 'ànim' and 'mäñanúç' will be changed to 'anim' and 'mañanuç'.")
     parser.add_argument('-t', '--debugtraces', default=None, action='store_true',
                         help='Show debug back traces information when something goes wrong.')
+
     args = parser.parse_args()
+    log.info(LOG_START_APP_MSG)
 
     # Solve the alphabet soup
     try:
@@ -43,11 +49,13 @@ def main():
     except FileNotFoundError as e:
         if args.debugtraces:
             traceback.print_tb(e.__traceback__)
-        logger.critical(f'File not found error: {e}')
+        log.critical(f'File not found error: {e}')
     except Exception as e:
         if args.debugtraces:
             traceback.print_tb(e.__traceback__)
-        logger.critical(f'Error: {e}')
+        log.critical(f'Error: {e}')
+
+    log.info(LOG_END_APP_MSG)
 
 
 if __name__ == '__main__':

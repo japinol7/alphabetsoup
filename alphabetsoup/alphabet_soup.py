@@ -7,7 +7,6 @@ import logging
 
 from alphabetsoup.utils import remove_diacritics_from_str
 
-
 # Module Constants
 WORDS_MIN_CHARS = 3    # Minimum characters for each word to be searched
 WORDS_MIN_SEARCH = 1   # Minimum words to be searched
@@ -32,10 +31,9 @@ ERROR_OUT_FILE_WRITING = "!!! ERROR writing output file: %s. Some information ha
 ERROR_OUT_FILE_MAX_TRIES = "!!! ERROR: Too much tries failed writing to the output file: %s. Search aborted !!!"
 MAX_ERRORS_OUT_FILE = 5         # Max writing errors when trying to write the buffer to the output file
 
-
 logging.basicConfig(format='%(asctime)s %(levelname)s %(name)s: %(message)s')
-logger = logging.getLogger(__name__)
-logger.setLevel(logging.DEBUG)
+log = logging.getLogger(__name__)
+log.setLevel(logging.DEBUG)
 
 
 class AlphabetSoup:
@@ -132,7 +130,7 @@ class AlphabetSoup:
         """Searches the words in the alphabet soup."""
         self._print_progress_dots()
         if (self._error_in_file):
-            logger.critical(ERROR_IN_FILE_CONSOLE)
+            log.critical(ERROR_IN_FILE_CONSOLE)
             return
 
         self._write_header_of_the_search()
@@ -158,7 +156,7 @@ class AlphabetSoup:
 
         # Check if all the buffer has been written to the output file.
         if self._str_out and self._num_errors_out_file > 0:
-            logger.critical(ERROR_OUT_FILE_WRITING % self._out_file)
+            log.critical(ERROR_OUT_FILE_WRITING % self._out_file)
             exit()
 
     def _read_words_to_find_from_file(self):
@@ -182,7 +180,7 @@ class AlphabetSoup:
         """Validates the input data."""
         # Check the dimensions of the soup.
         for wordSoup in self._soup:
-            if len(wordSoup) != self._num_cols: 
+            if len(wordSoup) != self._num_cols:
                 self._error_in_file = True
                 self._write_line(f"!!! ERROR: The first row of the soup has {self._num_cols} columns. "
                                  "Every other row must have this very number of columns !!!")
@@ -328,12 +326,12 @@ class AlphabetSoup:
                     out_file.write(line)
         except Exception:
             if open_method == 'w':
-                logger.critical(ERROR_OUT_FILE_OPEN % self._out_file)
+                log.critical(ERROR_OUT_FILE_OPEN % self._out_file)
                 exit()
             else:
                 self._num_errors_out_file += 1
                 if self._num_errors_out_file >= MAX_ERRORS_OUT_FILE:
-                    logger.critical(ERROR_OUT_FILE_MAX_TRIES % self._out_file)
+                    log.critical(ERROR_OUT_FILE_MAX_TRIES % self._out_file)
                     exit()
             return
         self._str_out = []

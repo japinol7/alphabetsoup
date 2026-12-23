@@ -1,90 +1,38 @@
 ## Alphabet Soup
 
 	 program: alphabet_soup
-	 version: 1.0.2
-	 language: English
+	 version: 1.0.3
 	 author: Joan A. Pinol
 	 author_nickname:  japinol
 	 author_gitHub: japinol7
-	 author_twitter: @japinol
-	 main module: alphabet_soup.py
-	 other modules: utils.py
-	 Python requires: 3.6 or greater.
-	 Python versions tested: 3.6.6 and 3.7.1 64bits under Windows 10.  Last minor changes tested with v. 3.7.3
-	
+	 Python requires: 3.15.
+
+---
 	 Objective: To solve an alphabet soup finding a given list of words inside it.
 	 Input (text file):
-	    Line  1: The words to find, separated by commas.
-	             > If the words are in a language that uses written accents, these written accents must be left out.
-	               For Example: "ànima" (Catalan) must be written as "anima".
-				 > If in the line 1 there is the word and only the word "read_from_dictionary",
-	               it takes the words separated by a new line from the file: "files/soup_dictionary.txt".
-	    Line  2: This line will be ignored.
-	    Lines 3 - N: The rows of the table that make up the soup.
+	   Line  1: The words to find, separated by commas.
+	       > If the words are in a language that uses written accents, 
+	         these written accents must be left out.
+	         For Example: "ànima" (Catalan) must be written as "anima".
+	       > If in the line 1 there is the word and only the word "read_from_dictionary",
+	         it takes the words separated by a new line from the file: 
+	         "files/soup_dictionary.txt".
+	   Line  2: This line will be ignored.
+	   Lines 3 - N: The rows of the table that make up the soup.
 	 
-	 new v. 1.0.2: 
-	        > Optional arguments from the command line:
-	               usage: alphabetsoup [-h] [-i INFILE] [-o OUTFILE] [-d DICT] [-n NAME] [-m] [-r]
-	        > Adds the flag '-r', '--rmdiacritics'. See usage below.
-	        > If the command line has the flag '-m', '--moreinfo' it will display also this information:
-	            > A list with the words to find.   
-	            > A list with the words found in the soup.
-	            > The number of words not found in the soup.
-	            > A list with the words that are not in the soup.
+	 new v. 1.0.3: 
+	   > Optional arguments from the command line:
+	          usage: alphabetsoup [-h] [-i INFILE] [-o OUTFILE] [-d DICT] [-n NAME] [-m] [-r]
+	   > Adds the flag '-r', '--rmdiacritics'. See usage below.
+	   > If the command line has the flag '-m', '--moreinfo' it will display also this information:
+	       > A list with the words to find.   
+	       > A list with the words found in the soup.
+	       > The number of words not found in the soup.
+	       > A list with the words that are not in the soup.
 	 
 	 Output:
 	    - A row for each word found, following this structure:
 	         word       posY, posX      direction
-
-
-## Usage		 
-
-	alphabetsoup [-h] [-i INFILE] [-o OUTFILE] [-d DICT] [-n NAME] [-m] [-r] [-t]
-
-	optional arguments:
-	  -h, --help            show this help message and exit
-	  -i INFILE, --infile INFILE
-	                        input file where there is the soup to solve.
-	  -o OUTFILE, --outfile OUTFILE
-	                        output file where there will be written the results.
-	  -d DICT, --dict DICT  input dictionary file to be used for the the words to
-	                        find.
-	  -n NAME, --name NAME  name of te soup.
-	  -m, --moreinfo        adds more summary info to the output file, such as
-	                        the lists of words found and not found.
-	  -r, --rmdiacritics    normalizes data removing diacritics from the words to
-	                        find. The characters ñ and ç will not be changed for
-	                        compatibility with Spanish and Catalan soups. Example:
-	                        'ànim' and 'mäñanúç' will be changed to 'anim' and
-	                        'mañanuç'.
-	  -t, --debugtraces		show debug back traces information when something goes wrong.
-
-
-**Examples of usage**
-
-	> If alphabetsoup has been installed as an app:
-		$ alphabetsoup
-		$ alphabetsoup -o ./out.txt -i ./in.txt -d ./dict.txt
-
-	> If alphabetsoup has not been installed as an app:
-		$ python -m alphabetsoup
-		$ python -m alphabetsoup -o ./out.txt -i ./in.txt -d ./dict.txt
-
-
-**Default optional arguments**
-
-		NAME		Alphabet Soup
-		INFILE		files/input_soup.txt
-		OUTFILE		output/output_soup.txt
-		DICT		files/soup_dictionary.txt
-
-
-**To install alphabetsoup as an app**
-
-	Do this:
-		1. Clone its repository.
-		2. go to its folder in your system.
-		3. $ pip install .
 
 		
 **Example of Input file "files/input_soup.txt"**
@@ -315,3 +263,53 @@
 	
 	------
 	Number of words found: 143
+
+
+## Usage		 
+
+	alphabetsoup [-h] [-i INFILE] [-o OUTFILE] [-d DICT] [-n NAME] [-m] [-r] [-t]
+
+	optional arguments:
+	  -h, --help            Show this help message and exit
+	  -i INFILE, --infile INFILE
+	                        Input file where there is the soup to solve.
+	  -o OUTFILE, --outfile OUTFILE
+	                        Output file where there will be written the results.
+	  -d DICT, --dict DICT  Input dictionary file to be used for the the words to
+	                        find.
+	  -n NAME, --name NAME  Name of te soup.
+	  -m, --moreinfo        Adds more summary info to the output file, such as
+	                        the lists of words found and not found.
+	  -r, --rmdiacritics    Normalizes data removing diacritics from the words to
+	                        find. The characters ñ and ç will not be changed for
+	                        compatibility with Spanish and Catalan soups. Example:
+	                        'ànim' and 'mäñanúç' will be changed to 'anim' and
+	                        'mañanuç'.
+	  -t, --debugtraces   	Show debug back traces information when something goes wrong.
+
+
+**Examples of usage**
+
+	> If alphabetsoup has been installed as an app:
+		$ alphabetsoup
+		$ alphabetsoup -o ./out.txt -i ./in.txt -d ./dict.txt
+
+	> If alphabetsoup has not been installed as an app:
+		$ python -m alphabetsoup
+		$ python -m alphabetsoup -o ./out.txt -i ./in.txt -d ./dict.txt
+
+
+**Default optional arguments**
+
+	NAME		Alphabet Soup
+	INFILE		files/input_soup.txt
+	OUTFILE		output/output_soup.txt
+	DICT		files/soup_dictionary.txt
+
+
+#### To run **Alphabet Soup**:
+
+1. Clone this repository to your local system.
+2. Navigate to the project folder in your terminal.
+3. Launch the application: <br />
+   $ python -m alphabetsoup
