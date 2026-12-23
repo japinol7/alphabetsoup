@@ -20,7 +20,7 @@
 	   Line  2: This line will be ignored.
 	   Lines 3 - N: The rows of the table that make up the soup.
 	 
-	 new v. 1.0.3: 
+	 new in v. 1.0.2: 
 	   > Optional arguments from the command line:
 	          usage: alphabetsoup [-h] [-i INFILE] [-o OUTFILE] [-d DICT] [-n NAME] [-m] [-r]
 	   > Adds the flag '-r', '--rmdiacritics'. See usage below.
