@@ -5,7 +5,7 @@
 	 author: Joan A. Pinol
 	 author_nickname:  japinol
 	 author_gitHub: japinol7
-	 Python requires: 3.15.
+	 Python requires: 3.15 or greater
 
 ---
 	 Objective: To solve an alphabet soup finding a given list of words inside it.
